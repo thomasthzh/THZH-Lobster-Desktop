@@ -1,0 +1,49 @@
+{
+  "name": "lobster-desktop",
+  "version": "0.1.0",
+  "description": "OpenClaw Mac control desktop",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"tsc -p electron/tsconfig.json --watch\" \"npm:dev:electron\"",
+    "dev:electron": "wait-on tcp:5173 file:dist-electron/main.js file:electron/preload.cjs && electron .",
+    "build": "vite build && tsc -p electron/tsconfig.json && cp electron/preload.cjs dist-electron/preload.cjs",
+    "typecheck": "tsc --noEmit",
+    "package:mac": "npm run build && electron-builder --mac dir"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.1",
+    "electron": "^38.7.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.11",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "ai.openclaw.lobster.desktop",
+    "productName": "Lobster Desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "public/**",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "icon": "assets/lobster-icon-1024.png"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('lobsterAPI', {
+  gatewayStatus: () => ipcRenderer.invoke('gateway:status'),
+  gatewayStart: () => ipcRenderer.invoke('gateway:start'),
+  gatewayStop: () => ipcRenderer.invoke('gateway:stop'),
+  gatewayRestart: () => ipcRenderer.invoke('gateway:restart'),
+  gatewayInfo: () => ipcRenderer.invoke('gateway:info'),
+  registerUser: () => ipcRenderer.invoke('user:register'),
+  systemStatus: () => ipcRenderer.invoke('system:status'),
+  pluginsList: () => ipcRenderer.invoke('plugins:list'),
+  sessionsList: () => ipcRenderer.invoke('sessions:list'),
+  mailAddAccount: (profile) => ipcRenderer.invoke('mail:addAccount', profile),
+  mailWebLogin: (accountKey, force) => ipcRenderer.invoke('mail:webLogin', accountKey, !!force),
+  mailListAccounts: () => ipcRenderer.invoke('mail:listAccounts'),
+  mailListFolders: (accountKey) => ipcRenderer.invoke('mail:listFolders', accountKey),
+  mailListMessages: (accountKey, folder) => ipcRenderer.invoke('mail:listMessages', accountKey, folder),
+  mailGetMessage: (accountKey, folder, rowIndex) => ipcRenderer.invoke('mail:getMessage', accountKey, folder, rowIndex),
+  mailDeleteMessage: (accountKey, folder, rowIndex) => ipcRenderer.invoke('mail:deleteMessage', accountKey, folder, rowIndex),
+  mailMoveMessage: (accountKey, fromFolder, rowIndex, toFolder) => ipcRenderer.invoke('mail:moveMessage', accountKey, fromFolder, rowIndex, toFolder),
+  mailSetFlag: (accountKey, folder, rowIndex, important) => ipcRenderer.invoke('mail:setFlag', accountKey, folder, rowIndex, important),
+  mailSyncAccount: (accountKey) => ipcRenderer.invoke('mail:syncAccount', accountKey),
+  mailSyncAll: () => ipcRenderer.invoke('mail:syncAll'),
+  mailMirrorRoot: () => ipcRenderer.invoke('mail:mirrorRoot'),
+  sendChat: (text) => ipcRenderer.invoke('chat:send', text),
+});

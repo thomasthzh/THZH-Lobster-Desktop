@@ -1,0 +1,23 @@
+.DS_Store
+*.log
+
+# Environment and local config
+.env
+.env.*
+*.local
+
+# Node / Vite / Electron outputs
+node_modules/
+dist/
+dist-electron/
+release/
+
+# Caches
+.vite/
+.npm/
+.cache/
+
+# Editor state
+.idea/
+.vscode/
+
